@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'package:myapp/nav.dart';
 class Home extends StatelessWidget {
   const Home({super.key});
 
@@ -124,9 +125,12 @@ class Home extends StatelessWidget {
                   ),]
                   ),
             ),
-            
-          ]),
+
+              ]),
         ),
+        bottomNavigationBar:             Container(
+              child: Navbar(),),
+        
     );
   }
 }
