@@ -1,61 +1,80 @@
+import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:myapp/home.dart';
-class splash extends StatefulWidget {
-  const splash({super.key});
+
+class Splash extends StatefulWidget {
+  final VoidCallback? onThemeToggle;
+
+  const Splash({super.key, this.onThemeToggle});
 
   @override
-  State<splash> createState() => _splashState();
+  State<Splash> createState() => _SplashState();
 }
 
-class _splashState extends State<splash> {
+class _SplashState extends State<Splash> {
+  Timer? _timer;
+
   @override
   void initState() {
     super.initState();
-    _navigator();
+    _timer = Timer(const Duration(seconds: 2), () {
+      if (!mounted) return;
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(
+          builder: (context) => Home(onThemeToggle: widget.onThemeToggle),
+        ),
+      );
+    });
   }
 
-  _navigator() async {
-    await Future.delayed(const Duration(seconds: 2), () {});
-    Navigator.pushReplacement(
-        context, MaterialPageRoute(builder: (context) => const Home()));
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    var height = MediaQuery.of(context).size.height;
-    var width = MediaQuery.of(context).size.width;
+    final size = MediaQuery.of(context).size;
     return Scaffold(
-      body: Center(
-        child: Container(
-          color: const Color.fromARGB(127, 87, 66, 4),
-          constraints: const BoxConstraints.expand(),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              ClipRRect(
-                borderRadius: BorderRadius.circular(30),
-                child: Image.asset(
-                  'images/file.png',
-                  fit: BoxFit.contain,
-                  height: height * 9 / 16,
-                  width: width * 2 / 3,
+      body: Container(
+        color: const Color.fromARGB(127, 87, 66, 4),
+        constraints: const BoxConstraints.expand(),
+        child: Center(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(16.0),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(30),
+                  child: Image.asset(
+                    'images/file.png',
+                    fit: BoxFit.contain,
+                    height: size.height * 9 / 16,
+                    width: size.width * 2 / 3,
+                  ),
                 ),
-              ),
-              const Text(
-                " Familiarize yourself with" " the Ethiopian calendar ",
-                textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 20.0, color: Colors.black),
-              ),
-              const Text(
-                "  እራስዎን ከኢትዮጵያ ዘመን አቆጣጠር " "  ያስተዋወቁ ",
-                textAlign: TextAlign.center,
-                style: TextStyle(
+                const SizedBox(height: 16),
+                const Text(
+                  'Familiarize yourself with the Ethiopian calendar',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(fontSize: 20.0, color: Colors.black),
+                ),
+                const SizedBox(height: 8),
+                const Text(
+                  'እራስዎን ከኢትዮጵያ ዘመን አቆጣጠር ያስተዋውቁ',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
                     fontSize: 20.0,
                     fontFamily: 'amharic',
-                    color: Colors.amberAccent),
-              ),
-            ],
+                    color: Colors.amberAccent,
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),
