@@ -1,194 +1,156 @@
 import 'package:flutter/material.dart';
-
+import 'package:myapp/appbar.dart';
+import 'package:myapp/learn.dart';
 import 'package:myapp/nav.dart';
-class Home extends StatelessWidget {
-  const Home({super.key});
+
+class Home extends StatefulWidget {
+  final VoidCallback? onThemeToggle;
+
+  const Home({super.key, this.onThemeToggle});
 
   @override
-  Widget build(BuildContext context) {
-    var height1 = MediaQuery.of(context).size.height;
-    var width1 = MediaQuery.of(context).size.width;
-    return Scaffold(
-      appBar: _buildappbar(),
-      body: Center(
-        child: Stack(
-          children: <Widget>[ Container(
-          decoration: const BoxDecoration(
-            color: Colors.transparent,
-            image: DecorationImage(
-              fit: BoxFit.cover,
-              image: AssetImage(
-                'images/newyear.jpg',
+  State<Home> createState() => _HomeState();
+}
+
+class _HomeState extends State<Home> {
+  int _selectedIndex = 0;
+
+  void _showComingSoon(String featureName) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text('$featureName — በቅርቡ ይመጣል (Coming soon)')),
+    );
+  }
+
+  Widget _buildFeatureCard({
+    required String imagePath,
+    required String buttonLabel,
+    required VoidCallback onPressed,
+    required double height,
+    required double width,
+  }) {
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        ClipRRect(
+          borderRadius: BorderRadius.circular(12),
+          child: Image.asset(
+            imagePath,
+            height: height * 0.15,
+            width: width * 0.65,
+            fit: BoxFit.fitHeight,
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: ElevatedButton(
+            onPressed: onPressed,
+            child: Text(
+              buttonLabel,
+              style: const TextStyle(
+                fontSize: 15,
+                color: Colors.black,
+                fontWeight: FontWeight.bold,
+                fontFamily: 'amharic',
               ),
             ),
           ),
+        ),
+      ],
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final size = MediaQuery.of(context).size;
+    return Scaffold(
+      appBar: CustomAppBar(
+        title: 'Home',
+        showMenuButton: true,
+        onThemeToggle: widget.onThemeToggle,
+      ),
+      body: Stack(
+        children: <Widget>[
+          Container(
+            decoration: const BoxDecoration(
+              image: DecorationImage(
+                fit: BoxFit.cover,
+                image: AssetImage('images/newyear.jpg'),
+              ),
+            ),
           ),
           Container(
-          height: height1,
-          width: width1,
-          decoration: BoxDecoration(
-              color: const Color.fromARGB(255, 139, 7, 7),
+            height: size.height,
+            width: size.width,
+            decoration: BoxDecoration(
               gradient: LinearGradient(
-                  begin: FractionalOffset.topCenter,
-                  end: FractionalOffset.bottomCenter,
-                  colors: [
-                    const Color.fromARGB(255, 41, 28, 28).withOpacity(0.6),
-                    Colors.black.withOpacity(1.0),
-                  ],
-                  stops: const [
-                    0.0,
-                    2.0
-                  ])),
-        ),
-      
-      
-      Container(
-              child: Column(
-                children: [
-                   Column(
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.only(top: 10.0),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                          children: [
-                              Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                crossAxisAlignment: CrossAxisAlignment.center,
-                                
-                                children: [
-                                  ClipRRect(
-                                    child: Image.asset('images/calc.png',
-                                    height: height1 * 0.15,
-                                    width:width1* 0.65,
-                                    fit: BoxFit.fitHeight,),
-                                  ),
-                                  Padding(
-                                    padding: const EdgeInsets.all(8.0),
-                                    child: ElevatedButton(
-                                      onPressed: () {},
-                                      child: const Text('በዓላትን ልማስላት' , 
-                                      style: TextStyle(
-                                      fontSize: 15,
-                                      color: Colors.black,
-                                      fontWeight: FontWeight.bold,
-                                      fontFamily: 'amharic'
-                                      )
-                                                        ),
-                                  ),),
-                                  ClipRRect(
-                                    child: Image.asset('images/calc2.png',
-                                    height: height1 * 0.15,
-                                    width:width1* 0.65,
-                                    fit: BoxFit.fitHeight,),
-                                  ),
-                                  Padding(
-                                    padding: const EdgeInsets.all(8.0),
-                                    child: ElevatedButton(
-                                      onPressed: () {},
-                                      child: const Text('ባህረ ሃሳብ ለመማር' , 
-                                      style: TextStyle(
-                                      fontSize: 15,
-                                      color: Colors.black,
-                                      fontWeight: FontWeight.bold,
-                                      fontFamily: 'amharic'
-                                      )
-                                    ),
-                                  ),),
-                                  ClipRRect(
-                                    child: Image.asset('images/calc3.png',
-                                    height: height1 * 0.15,
-                                    width:width1* 0.65,
-                                    fit: BoxFit.fitHeight,),
-                                  ),
-                                  Padding(
-                                    padding: const EdgeInsets.all(8.0),
-                                    child: ElevatedButton(
-                                      onPressed: () {},
-                                      child: const Text('የልደት ቀኖትን ልማስላት' , 
-                                      style: TextStyle(
-                                      fontSize: 15,
-                                      color: Colors.black,
-                                      fontWeight: FontWeight.bold,
-                                      fontFamily: 'amharic'
-                                      )
-                                                        ),
-                                  ),),
-                  
-                                ],
-                              )
-                            
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),]
-                  ),
+                begin: FractionalOffset.topCenter,
+                end: FractionalOffset.bottomCenter,
+                colors: [
+                  const Color.fromARGB(255, 41, 28, 28).withOpacity(0.6),
+                  Colors.black.withOpacity(1.0),
+                ],
+                stops: const [0.0, 1.0],
+              ),
             ),
-
-              ]),
-        ),
-        bottomNavigationBar:             Container(
-              child: Navbar(),),
-        
+          ),
+          SafeArea(
+            child: Center(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.symmetric(vertical: 16.0),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    _buildFeatureCard(
+                      imagePath: 'images/calc.png',
+                      buttonLabel: 'በዓላትን ለማስላት',
+                      height: size.height,
+                      width: size.width,
+                      onPressed: () => _showComingSoon('በዓላትን ለማስላት'),
+                    ),
+                    _buildFeatureCard(
+                      imagePath: 'images/calc2.png',
+                      buttonLabel: 'ባህረ ሃሳብ ለመማር',
+                      height: size.height,
+                      width: size.width,
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => Learn(
+                              onThemeToggle: widget.onThemeToggle,
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+                    _buildFeatureCard(
+                      imagePath: 'images/calc3.png',
+                      buttonLabel: 'የልደት ቀኖትን ለማስላት',
+                      height: size.height,
+                      width: size.width,
+                      onPressed: () => _showComingSoon('የልደት ቀኖትን ለማስላት'),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+      bottomNavigationBar: Navbar(
+        currentIndex: _selectedIndex,
+        onTap: (index) {
+          setState(() {
+            _selectedIndex = index;
+          });
+          if (index == 1) {
+            _showComingSoon('Search');
+          } else if (index == 2) {
+            _showComingSoon('Profile');
+          }
+        },
+      ),
     );
   }
 }
-
-AppBar _buildappbar() {
-  return AppBar(
-    backgroundColor: const Color.fromARGB(27, 78, 75, 73),
-    title: Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      crossAxisAlignment: CrossAxisAlignment.center,
-      children: [
-        IconButton(
-          onPressed: () {},
-          icon: const Icon(
-            Icons.menu,
-            color: Colors.black,
-            size: 30,
-          ),
-        ),
-        const Text(
-          'Home',
-          style: TextStyle(fontSize: 35, fontFamily: 'Samantha'),
-        ),
-        IconButton(
-          onPressed: () {},
-          icon: const Icon(
-            Icons.dark_mode_sharp,
-            size: 30,
-          ),
-        )
-      ],
-    ),
-  );
-}
-
-
-                    // Container(
-                    //   width: 200.0,
-                    //   height: 40.0,
-                    //   child: TextField(
-                    //     keyboardType: TextInputType.number,
-                    //     decoration: InputDecoration(
-                    //         hintText: 'Enter a Year',
-                    //         border: OutlineInputBorder(
-                    //             borderSide: BorderSide(
-                    //                 color: Colors.white,
-                    //                 width: 2,
-                    //                 style: BorderStyle.solid),
-                    //             borderRadius: BorderRadius.circular(25)),
-                    //         contentPadding: EdgeInsets.symmetric(
-                    //             horizontal: 10, vertical: 5)),
-                    //   ),
-                    // ),
-                    // IconButton(
-                    //   onPressed: () {},
-                    //   icon: Icon(
-                    //     Icons.search,
-                    //     color: Colors.white,
-                    //     size: 30,
-                    //   ),
-                    // ),
